@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+    
+    {% if movie %}
+        
+        <div style="display: flex; gap: 30px; margin-top: 20px;">
+            <div>
+                {% if movie.poster_path %}
+                    <img src="{{ image_base_url }}{{ movie.poster_path }}" 
+                         alt="{{ movie.title }}" style="width: 300px;">
+                {% endif %}
+            </div>
+            
+            <div>
+                <h1>{{ movie.title }}</h1> 
+
+                <p><strong>Duration:</strong> {{ movie.runtime }} minutes</p> 
+                
+                <h3>Overview</h3>
+                <p>{{ movie.overview }}</p> 
+
+                <p><strong>Rating:</strong> {{ movie.vote_average|floatformat:1 }} / 10</p>
+                
+                <h3>Showtimes</h3>
+                
+                {% if shows %} 
+                    <ul>
+                        {% for show in shows %}
+                            <li>
+                                {{ show.time }} - <a href="{% url 'booking_page' show.id %}">Book Now</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No showtimes available.</p>
+                {% endif %}
+                
+            </div>
+        </div>
+    {% else %}
+        <h1>Movie Details Not Found</h1>
+    {% endif %}
+
+{% endblock content %}

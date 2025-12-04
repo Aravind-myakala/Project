@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie Booking System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    
+    <nav style="background:#222; padding:15px; color:white;">
+        
+        <a href="" style="color:white; margin-right:20px;">Home</a>
+
+        <a href="{% url 'all_movies' %}" style="color:white; margin-right:20px;">Movies</a>
+
+        
+        {% if user.is_authenticated %}
+            <a href="{% url 'my_bookings' %}" style="color:white; margin-right:20px;">My Bookings</a>
+            <a href="" style="color:white; margin-right:20px;">Logout</a>
+            
+            <span style="float:right; color:yellow;">{{ user.username }}</span>
+        {% else %}
+            <span style="float:right;">
+                <a href="" style="color:white; margin-right:20px;">Login</a>
+                <a href="" style="color:white; margin-right:20px;">Register</a>
+            </span>
+        {% endif %}
+        
+    </nav>
+
+    <div style="padding:20px;">
+        {% block content %}{% endblock content %}
+    </div>
+    
+</body>
+</html>

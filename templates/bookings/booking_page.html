@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Book Seats for {{ showtime.movie.title }}</h2>
+
+<p>Show Date: {{ showtime.date }}</p>
+<p>Time: {{ showtime.time }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Number of Seats:</label>
+    <input type="number" name="seats" min="1" max="10">
+
+    <button type="submit">Confirm Booking</button>
+</form>
+
+{% endblock %}

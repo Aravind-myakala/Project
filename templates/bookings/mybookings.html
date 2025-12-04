@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>My Bookings</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Movie</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Seats</th>
+        <th>Booked At</th>
+    </tr>
+
+    {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.showtime.movie.title }}</td>
+            <td>{{ booking.showtime.date }}</td>
+            <td>{{ booking.showtime.time }}</td>
+            <td>{{ booking.seats }}</td>
+            <td>{{ booking.booked_at }}</td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="5">No bookings found.</td>
+        </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

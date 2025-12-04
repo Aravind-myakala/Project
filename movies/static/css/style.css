@@ -1,0 +1,229 @@
+/* ======== GLOBAL STYLES ======== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: #333;
+}
+
+/* ======== NAVBAR ======== */
+nav {
+    width: 100%;
+    background-color: #1a1a2e;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h2 {
+    color: #fff;
+    font-size: 24px;
+}
+
+nav ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #4c9aff;
+}
+
+
+/* Define the main grid container */
+.movie-grid-container {
+    display: grid;
+    /* This creates columns that are a minimum of 280px wide. 
+       The grid will automatically fit 3 or 4 columns based on screen size. */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px; /* Space between the cards */
+    padding: 20px;
+}
+
+/* Style for individual movie cards */
+.movie-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.movie-card img {
+    width: 100%; /* Image takes full width of the card */
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* ======== MOVIE LIST PAGE ======== */
+.movie-container {
+    width: 90%;
+    margin: auto;
+    display: grid;
+    grid-template-rows: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.movie-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+}
+
+.movie-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.movie-info {
+    padding: 15px;
+}
+
+.movie-info h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.movie-info p {
+    font-size: 14px;
+    color: #555;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #4c9aff;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #1a73e8;
+}
+
+/* ======== MOVIE DETAIL PAGE ======== */
+.detail-container {
+    width: 85%;
+    margin: auto;
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.detail-container img {
+    width: 350px;
+    border-radius: 10px;
+}
+
+.detail-content {
+    max-width: 600px;
+}
+
+.detail-content h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.detail-content p {
+    margin-bottom: 15px;
+    color: #444;
+}
+
+.showtime-box {
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.showtime-box h3 {
+    margin-bottom: 10px;
+}
+
+/* ======== SEAT BOOKING PAGE ======== */
+.seat-container {
+    width: 90%;
+    margin: auto;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.seats {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 8px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.seat {
+    width: 30px;
+    height: 30px;
+    background-color: #d1d1d1;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.seat.selected {
+    background-color: #1a73e8;
+}
+
+.seat.booked {
+    background-color: #444;
+    cursor: not-allowed;
+}
+
+/* ======== BUTTONS ======== */
+.button-primary {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.button-primary:hover {
+    background-color: #125ab2;
+}
+
+/* ======== FOOTER ======== */
+footer {
+    margin-top: 60px;
+    padding: 20px;
+    background-color: #1a1a2e;
+    text-align: center;
+    color: white;
+}
